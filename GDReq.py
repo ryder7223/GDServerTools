@@ -410,8 +410,10 @@ class Parse:
 				"53": "sfxIDs",
 				"54": "songSize",
 				"57": "verificationTime",
+				"58": "unk",
 				"62": "exactUploadTime",
-				"63": "exactUpdateTime"
+				"63": "exactUpdateTime",
+				"65": "timelyID"
 			}
 			return result
 
@@ -432,7 +434,9 @@ class Parse:
 				"13": "new",
 				"14": "newType",
 				"15": "extraArtistNames",
-				"16": "downloadSoundtrackOverride"
+				"16": "downloadSoundtrackOverride",
+				"17": "songLinks",
+				"18": "artistLinks"
 			}
 			return result
 
@@ -778,7 +782,9 @@ class Parse:
 		            "new": new,
 		            "newType": newType,
 		            "extraArtistNames": extraArtistNames,
-		            "downloadSoundtrackOverride": downloadSoundtrackOverride
+		            "downloadSoundtrackOverride": downloadSoundtrackOverride,
+		            "songLinks": songLinks,
+		            "artistLinks": artistLinks
 		        },
 		        ...
 		    ],
@@ -1214,49 +1220,55 @@ class Parse:
 		
 		```py
 		{
-		    "level": {"levelID": levelID,
-		              "levelName": levelName,
-		              "description": description,
-		              "levelString": levelString,
-		              "version": version,
-		              "playerID": playerID,
-		              "difficultyDenominator": difficultyDenominator,
-		              "difficultyNumerator": difficultyNumerator,
-		              "downloads": downloads,
-		              "setCompletes": setCompletes,
-		              "officialSong": officialSong,
-		              "gameVersion": gameVersion,
-		              "likes": likes,
-		              "length": length,
-		              "dislikes": dislikes,
-		              "demon": demon,
-		              "stars": stars,
-		              "featureScore": featureScore,
-		              "auto": auto,
-		              "recordString": recordString,
-		              "password": password,
-		              "uploadDate": uploadDate,
-		              "updateDate": updateDate,
-		              "copiedID": copiedID,
-		              "twoPlayer": twoPlayer,
-		              "customSongID": customSongID,
-		              "extraString": extraString,
-		              "coins": coins,
-		              "verifiedCoins": verifiedCoins,
-		              "starsRequested": starsRequested,
-		              "lowDetailMode": lowDetailMode,
-		              "dailyNumber": dailyNumber,
-		              "epic": epic,
-		              "demonDifficulty": demonDifficulty,
-		              "isGauntlet": isGauntlet,
-		              "objects": objects,
-		              "editorTime": editorTime,
-		              "editorTimeCopies": editorTimeCopies,
-		              "settingsString": settingsString,
-		              "songIDs": songIDs,
-		              "sfxIDs": sfxIDs,
-		              "unknown": unknown,
-		              "verificationTime": verificationTime},
+		    "level": {
+		        "levelID": levelID,
+		        "levelName": levelName,
+		        "description": description,
+		        "levelString": levelString,
+		        "version": version,
+		        "playerID": playerID,
+		        "difficultyDenominator": difficultyDenominator,
+		        "difficultyNumerator": difficultyNumerator,
+		        "downloads": downloads,
+		        "setCompletes": setCompletes,
+		        "officialSong": officialSong,
+		        "gameVersion": gameVersion,
+		        "likes": likes,
+		        "length": length,
+		        "dislikes": dislikes,
+		        "demon": demon,
+		        "stars": stars,
+		        "featureScore": featureScore,
+		        "auto": auto,
+		        "recordString": recordString,
+		        "password": password,
+		        "uploadDate": uploadDate,
+		        "updateDate": updateDate,
+		        "copiedID": copiedID,
+		        "twoPlayer": twoPlayer,
+		        "customSongID": customSongID,
+		        "extraString": extraString,
+		        "coins": coins,
+		        "verifiedCoins": verifiedCoins,
+		        "starsRequested": starsRequested,
+		        "lowDetailMode": lowDetailMode,
+		        "dailyNumber": dailyNumber,
+		        "epic": epic,
+		        "demonDifficulty": demonDifficulty,
+		        "isGauntlet": isGauntlet,
+		        "objects": objects,
+		        "editorTime": editorTime,
+		        "editorTimeCopies": editorTimeCopies,
+		        "settingsString": settingsString,
+		        "songIDs": songIDs,
+		        "sfxIDs": sfxIDs,
+		        "songSize": songSize,
+		        "verificationTime": verificationTime,
+		        "unk": unk,
+		        "exactUploadTime": exactUploadTime,
+		        "exactUpdateTime": exactUpdateTime,
+		        "timelyID": timelyID
+		    },
 		    "hash1": hash1,
 		    "hash2": hash2,
 		}
@@ -1300,6 +1312,12 @@ class Parse:
 
 			elif key == "27":
 				result["level"][key] = Tools.decodeLevelPassword(result["level"][key])
+
+			elif key == "52":
+				result["level"][key] = str(result["level"][key]).split(",")
+
+			elif key == "53":
+				result["level"][key] = str(result["level"][key]).split(",")
 
 		if normalise is True:
 			Parse._remap(result["level"], 8)
@@ -2006,7 +2024,10 @@ class Parse:
 		        "extraArtistIDs": extraArtistIDs,
 		        "new": new,
 		        "newType": newType,
-		        "extraArtistNames": extraArtistNames
+		        "extraArtistNames": extraArtistNames,
+		        "downloadSoundtrackOverride": downloadSoundtrackOverride,
+		        "songLinks": songLinks,
+		        "artistLinks": artistLinks
 		    }
 		}
 		```
@@ -2394,7 +2415,10 @@ class Parse:
 		            "extraArtistIDs": extraArtistIDs,
 		            "new": new,
 		            "newType": newType,
-		            "extraArtistNames": extraArtistNames
+		            "extraArtistNames": extraArtistNames,
+		            "downloadSoundtrackOverride": downloadSoundtrackOverride,
+		            "songLinks": songLinks,
+		            "artistLinks": artistLinks
 		        }
 		    ],
 		    "pagination": {
@@ -4968,16 +4992,21 @@ def uploadGJLevel21(
 	objects: int | None = None,
 	coins: int | None = None,
 	binaryVersion: int | None = None,
-	udid: str | None = None,
-	uuid: int | None = None,
 	wt: int | None = None,
 	wt2: int | None = None,
 	seed: str | None = None,
 	extraString: str | None = None,
 	levelInfo: str | None = None,
-	dvs: int | None = None,
 	ts: int | None = None,
-	lrs: str | None = None
+	lrs: str | None = None,
+	notify: int | None = None,
+	ct: int | None = None,
+	bs: str | None = None,
+	songIDs: list | None = None,
+	sfxIDs: list | None = None,
+	udid: str | None = None,
+	uuid: int | None = None,
+	dvs: int | None = None
 ) -> str:
 	"""
 	gameVersion: A number representing the game's version. The current value is 22 for 2.2
@@ -5003,16 +5032,21 @@ def uploadGJLevel21(
 	objects: Number of objects in the level, auto-detected if omitted
 	coins: Number of coins in the level, auto-detected if omitted
 	binaryVersion: A number representing the game's small version. The current value is 51 for 2.209 on PC and mobile
-	udid: The player's UDID (Unique Device Identifier). Used to identify unregistered users
-	uuid: The player's user ID
 	wt: The amount of time spent in the editor of a level (local copy)
 	wt2: The amount of time spent in the editor of a level (previous copies)
 	seed: A random string
-	extraString: Capacity string used to save the cost of memory re-allocation when rendering levels
+	extraString: Capacity string used to save the cost of memory re-allocation when rendering levels, Sent when value is not empty
 	levelInfo: pre-2.208 lrs
-	dvs: Platform type, iOS = 1, Android = 2, Windows = 3, macOS = 8
 	ts: The amount of 240 TPS steps the verification attempt took
-	lrs: The replay string of the verification attempt, for leaderboard mods
+	lrs: The replay string of the verification attempt, for leaderboard moderators
+	notify: Which users to notify about the upload: 0 - none, 1 - friends, 2 - followers, 3 - friends and followers
+	ct: The current Unix timestamp in seconds
+	bs: The Build Stats String
+	songIDs: The level's song ID list, as stored in client key k104
+	sfxIDs: The level's SFX ID list, as stored in client key k105
+	udid: The player's UDID (Unique Device Identifier). Used to identify unregistered users
+	uuid: The player's user ID
+	dvs: Platform type, iOS = 1, Android = 2, Windows = 3, macOS = 8
 	"""
 	secret = Tools.getSecret(1)
 	if seed2 is None:
@@ -5063,12 +5097,6 @@ def uploadGJLevel21(
 
 	if binaryVersion is not None:
 		data["binaryVersion"] = binaryVersion
-
-	if udid is not None:
-		data["udid"] = udid
-	
-	if uuid is not None:
-		data["uuid"] = uuid
 	
 	if wt is not None:
 		data["wt"] = wt
@@ -5085,15 +5113,38 @@ def uploadGJLevel21(
 	if levelInfo is not None:
 		data["levelInfo"] = levelInfo
 
-	if dvs is not None:
-		data["dvs"] = dvs
-
 	if ts is not None:
 		data["ts"] = ts
 
 	if lrs is not None:
 		data["lrs"] = lrs
+
+	if notify is not None:
+		data["notify"] = notify
+
+	if ct is not None:
+		data["ct"] = ct
+
+	if bs is not None:
+		data["bs"] = bs
+
+	if songIDs is not None:
+		songIDsString = ",".join(map(str, songIDs))
+		data["songIDs"] = songIDsString
+
+	if sfxIDs is not None:
+		sfxIDsString = ",".join(map(str, sfxIDs))
+		data["sfxIDs"] = sfxIDsString
+
+	if udid is not None:
+		data["udid"] = udid
 	
+	if uuid is not None:
+		data["uuid"] = uuid
+
+	if dvs is not None:
+		data["dvs"] = dvs
+
 	response = Tools.makeReq(
 		"http://www.boomlings.com/database/uploadGJLevel21.php",
 		data
@@ -6820,6 +6871,43 @@ def uploadGJLevelList(
 	
 	return response.text
 
+class _GJLevelListsOptions(TypedDict, total=False):
+	gameVersion: int
+	binaryVersion: int
+	page: int
+	accountID: int
+	gjp2: str
+	diff: str
+	demonFilter: int
+	star: int
+	udid: str
+	uuid: int
+	dvs: int
+
+@overload
+def getGJLevelLists(
+	*,
+	type_: Literal[5],
+	str_: str | int,
+	**kwargs: Unpack[_GJLevelListsOptions],
+) -> str:
+	"""
+	type_: For user's lists, uses `str_` as the account ID
+	str_: The account ID being searched
+	"""
+
+@overload
+def getGJLevelLists(
+	*,
+	type_: Literal[12],
+	followed: str,
+	**kwargs: Unpack[_GJLevelListsOptions],
+) -> str:
+	"""
+	type_: For followed
+	followed: Comma separated list of the followed user IDs
+	"""
+
 def getGJLevelLists(
 	gameVersion: int | None = None,
 	binaryVersion: int | None = None,
@@ -6839,22 +6927,23 @@ def getGJLevelLists(
 	"""
 	gameVersion: A number representing the game's version. The current value is 22 for 2.2
 	binaryVersion: A number representing the game's small version. The current value is 51 for 2.209 on PC and mobile
+
 	type_: Search type, defaults to most liked, types are as follows:
 	```markdown
-	| Type | Description                                      |
-	| :--: | ---------------------------------------------- |
-	|  0   | Search query                                   |
-	|  1   | Most downloaded                                |
-	|  2   | Most liked                                     |
-	|  3   | Trending                                       |
-	|  4   | Recent                                         |
-	|  5   | User's lists, uses `str` as the **account ID** |
-	|  6   | Lists button                                   |
-	|  7   | Magic (returns the same levels as most liked)  |
-	|  11  | Awarded                                        |
-	|  12  | Followed (see `followed` parameter)            |
-	|  13  | Friends (login required)                       |
-	|  27  | Sent lists                                     |
+	| Type | Description                                     |
+	| :--: | ----------------------------------------------- |
+	|  0   | Search query                                    |
+	|  1   | Most downloaded                                 |
+	|  2   | Most liked                                      |
+	|  3   | Trending                                        |
+	|  4   | Recent                                          |
+	|  5   | User's lists, uses `str_` as the **account ID** |
+	|  6   | Lists button                                    |
+	|  7   | Magic (returns the same levels as most liked)   |
+	|  11  | Awarded                                         |
+	|  12  | Followed (see `followed` parameter)             |
+	|  13  | Friends (login required)                        |
+	|  27  | Sent lists                                      |
 	```
 	str_: Search query, user ID or level list depending on type_, required when type_ is 5
 	page: Which page to request, defaults to 0
@@ -6863,7 +6952,7 @@ def getGJLevelLists(
 	diff: Comma-separated list of difficulty values. - = None, -1 = N/A, -2 = Demons (see demonFilter), -3 = Auto, 1 to 5 = Easy to Insane
 	demonFilter: Selects which demon difficulty to search. Will search all demon types if not sent. 1 to 5 = Easy Demon to Extreme Demon
 	star: Rated filter, either 1 or not sent
-	followed: Comma separated list of the followed user IDs
+	followed: Comma separated list of the followed user IDs, required when type_ is 12
 	udid: The player's UDID (Unique Device Identifier). Used to identify unregistered users
 	uuid: The player's user ID
 	dvs: Platform type, iOS = 1, Android = 2, Windows = 3, macOS = 8
@@ -9718,7 +9807,11 @@ def updateGJThread(
 	mode: Literal[1],
 	threadID: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Clear message history
+	threadID: The ID of the thread to clear the message history for
+	"""
 
 
 @overload
@@ -9730,7 +9823,12 @@ def updateGJThread(
 	threadID: int,
 	value: str,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Rename thread
+	threadID: The ID of the thread to rename
+	value: The new thread name
+	"""
 
 
 @overload
@@ -9742,7 +9840,12 @@ def updateGJThread(
 	threadID: Literal[0],
 	value: list[int],
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Mark threads as read
+	threadID: Must be 0
+	value: List of thread IDs to mark as read
+	"""
 
 
 @overload
@@ -9754,7 +9857,12 @@ def updateGJThread(
 	threadID: int,
 	value: list[int],
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Invite users
+	threadID: The ID of the thread to invite users to
+	value: List of account IDs to invite
+	"""
 
 
 @overload
@@ -9765,7 +9873,11 @@ def updateGJThread(
 	mode: Literal[5],
 	threadID: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Leave thread
+	threadID: The ID of the thread to leave
+	"""
 
 
 @overload
@@ -9777,7 +9889,12 @@ def updateGJThread(
 	threadID: int,
 	value: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Kick member
+	threadID: The ID of the thread to remove a member from
+	value: Account ID of the member to kick
+	"""
 
 
 @overload
@@ -9789,7 +9906,12 @@ def updateGJThread(
 	threadID: int,
 	value: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Transfer ownership
+	threadID: The ID of the thread to transfer ownership of
+	value: Account ID of the new owner
+	"""
 
 
 @overload
@@ -9800,7 +9922,11 @@ def updateGJThread(
 	mode: Literal[8],
 	threadID: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Accept invite
+	threadID: The ID of the thread to accept the invitation for
+	"""
 
 
 @overload
@@ -9811,7 +9937,11 @@ def updateGJThread(
 	mode: Literal[9],
 	threadID: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Ignore invite
+	threadID: The ID of the thread to ignore the invitation for
+	"""
 
 
 @overload
@@ -9823,7 +9953,12 @@ def updateGJThread(
 	threadID: int,
 	value: Literal[0, 1],
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Mute or unmute thread
+	threadID: The ID of the thread to mute or unmute
+	value: 1 to mute, 0 to unmute
+	"""
 
 
 @overload
@@ -9835,7 +9970,12 @@ def updateGJThread(
 	threadID: int,
 	value: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Take back invite
+	threadID: The ID of the thread to take back an invitation from
+	value: Account ID of the user whose invitation to take back
+	"""
 
 
 @overload
@@ -9847,7 +9987,12 @@ def updateGJThread(
 	threadID: int,
 	value: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Delete message
+	threadID: The ID of the thread containing the message
+	value: ID of the message to delete
+	"""
 
 
 @overload
@@ -9859,7 +10004,12 @@ def updateGJThread(
 	threadID: int,
 	value: Literal[0, 1],
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Set invite permissions
+	threadID: The ID of the thread to change invite permissions for
+	value: 1 for Owner Only, 0 for Anyone
+	"""
 
 
 @overload
@@ -9871,7 +10021,12 @@ def updateGJThread(
 	threadID: int,
 	value: str,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Change description
+	threadID: The ID of the thread to change the description of
+	value: The new thread description
+	"""
 
 
 @overload
@@ -9883,7 +10038,12 @@ def updateGJThread(
 	threadID: int,
 	value: Literal[0, 1],
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Pin or unpin thread
+	threadID: The ID of the thread to pin or unpin
+	value: 1 to pin, 0 to unpin
+	"""
 
 
 @overload
@@ -9895,7 +10055,12 @@ def updateGJThread(
 	threadID: int,
 	value: str,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Change emote icon
+	threadID: The ID of the thread to change the icon of
+	value: The new emote to use as the thread icon
+	"""
 
 
 @overload
@@ -9906,7 +10071,11 @@ def updateGJThread(
 	mode: Literal[18],
 	threadID: int,
 	**kwargs: Unpack[_GJThreadOptions],
-) -> str: ...
+) -> str:
+	"""
+	mode: Remove thread after getting kicked
+	threadID: The ID of the thread to remove
+	"""
 
 def updateGJThread(
 	accountID: int,
